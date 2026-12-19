@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Editar meus links</title>
+<style>
+@font-face{font-family:Inter;src:url(../f/inter.woff2) format('woff2');font-weight:100 900}
+:root{--k:#0b0716;--k2:#170f28;--k3:#231839;--p:#a43bff;--r:#ff2fa8;--c:#19e6e0;--g:#b3a8c9}
+*{box-sizing:border-box;margin:0}body{background:var(--k);color:#fff;font:500 16px/1.4 Inter,Arial,sans-serif;min-height:100vh}
+.w{max-width:560px;margin:0 auto;padding:20px 16px 120px}
+h1{font-size:24px;font-weight:900}h2{font-size:17px;font-weight:800;margin:28px 0 10px;color:var(--c);letter-spacing:.02em}
+p.s{color:var(--g);font-size:14px;margin-top:4px}
+.box{background:var(--k2);border:1px solid #2c2145;border-radius:18px;padding:16px;margin-top:12px}
+label{display:block;font-size:13px;font-weight:700;color:var(--g);margin:10px 0 5px}
+input,textarea,select{width:100%;background:var(--k);border:1.5px solid #3a2d58;color:#fff;border-radius:12px;padding:12px;font:inherit;font-size:16px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--c)}
+textarea{min-height:80px;resize:vertical}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 18px;font:inherit;font-weight:800;cursor:pointer;background:var(--k3);color:#fff}
+.bt.pri{background:linear-gradient(100deg,var(--r),var(--p));width:100%;font-size:17px}
+.bt.sm{padding:8px 12px;font-size:14px;border-radius:10px}
+.lin{display:flex;gap:8px;align-items:center}.lin>*{flex:1}
+.chk{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:700;font-size:15px}.chk input{width:22px;height:22px;flex:none;accent-color:var(--c)}
+.card{position:relative}.card .top{display:flex;justify-content:space-between;align-items:center}.card .top b{font-size:15px}
+.acoes{display:flex;gap:6px}.acoes .bt{flex:none}
+.msg{margin-top:12px;font-size:14px;font-weight:700;min-height:20px}.msg.e{color:#ff7d9c}.msg.o{color:#5ff0a8}
+.barra{position:fixed;left:0;right:0;bottom:0;background:rgba(11,7,22,.95);border-top:1px solid #2c2145;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.barra .in{max-width:560px;margin:0 auto}
+a{color:var(--c)}.link{background:none;border:0;color:var(--c);font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hide{display:none!important}
+</style></head><body><div class="w">
+
+<section id="entrar">
+ <h1 style="margin-top:30px">Editar meus links</h1>
+ <p class="s">Área do dono da página. Entre com seu usuário e senha.</p>
+ <div class="box">
+  <label for="u">Usuário</label><input id="u" autocomplete="username" autocapitalize="none" spellcheck="false">
+  <label for="s">Senha</label><input id="s" type="password" autocomplete="current-password">
+  <div id="boxS2" class="hide"><label for="s2">Repita a senha</label><input id="s2" type="password" autocomplete="new-password"><p class="s">Mínimo de 6 caracteres.</p></div>
+  <div style="margin-top:16px"><button class="bt pri" id="bEntrar">Entrar</button></div>
+  <div class="msg" id="m1"></div>
+  <p class="s" style="margin-top:10px"><button class="link" id="bModo">Primeiro acesso? Criar minha senha</button></p>
+ </div>
+</section>
+
+<section id="painel" class="hide">
+ <div class="hd"><div><h1>Meus links</h1><p class="s">O que você salvar aqui aparece na hora na sua página.</p></div><button class="bt sm" id="bSair">Sair</button></div>
+
+ <h2>Botões</h2>
+ <div id="lista"></div>
+ <div style="margin-top:12px"><button class="bt" id="bAdd" style="width:100%">+ Adicionar botão</button></div>
+
+ <h2>Quadro em destaque</h2>
+ <div class="box">
+  <div class="chk"><input type="checkbox" id="qM"><span>Mostrar o quadro na página</span></div>
+  <label>Texto pequeno de cima</label><input id="qR">
+  <label>Título (Enter quebra a linha)</label><textarea id="qT" style="min-height:64px"></textarea>
+  <label>Itens da lista (um por linha)</label><textarea id="qI"></textarea>
+  <label>Texto do botão</label><input id="qB">
+  <label>Link do botão</label><input id="qL" inputmode="url" autocapitalize="none">
+ </div>
+
+ <h2>Contato comercial</h2>
+ <div class="box">
+  <label>Título</label><input id="cT">
+  <label>Texto de baixo</label><input id="cS">
+  <label>Link ou e-mail</label><input id="cL" inputmode="url" autocapitalize="none">
+ </div>
+
+ <h2>Minha senha</h2>
+ <div class="box">
+  <label>Nova senha</label><input id="ns" type="password" autocomplete="new-password">
+  <div style="margin-top:12px"><button class="bt" id="bSenha">Trocar senha</button></div>
+  <div class="msg" id="m3"></div>
+ </div>
+</div>
+<div class="barra hide" id="barra"><div class="in"><button class="bt pri" id="bSalvar">Salvar e publicar</button><div class="msg" id="m2" style="text-align:center;margin-top:8px"></div><p class="s" style="text-align:center"><a id="ver" href="../" target="_blank">Ver minha página</a></p></div></div>
+</section>
+<script src="../dados.js"></script><script src="../icones.js"></script>
+<script>
+const $=i=>document.getElementById(i),K=CFG.chave;
+const AUTH='https://identitytoolkit.googleapis.com/v1/accounts:';
+const DOC='https://firestore.googleapis.com/v1/projects/'+CFG.projeto+'/databases/(default)/documents/paginas/'+CFG.pagina;
+let tok=null,criar=false,D=null;
+const ERR={EMAIL_NOT_FOUND:'Usuário ou senha incorretos.',INVALID_PASSWORD:'Usuário ou senha incorretos.',INVALID_LOGIN_CREDENTIALS:'Usuário ou senha incorretos.',EMAIL_EXISTS:'Esse usuário já tem senha. Use "Entrar".',WEAK_PASSWORD:'Senha fraca: use pelo menos 6 caracteres.',TOO_MANY_ATTEMPTS_TRY_LATER:'Muitas tentativas. Espere alguns minutos.',USER_DISABLED:'Acesso bloqueado.',CREDENTIAL_TOO_OLD_LOGIN_AGAIN:'Saia e entre de novo para trocar a senha.',TOKEN_EXPIRED:'Sua sessão expirou. Entre de novo.'};
+const msgE=e=>{const c=String(e&&e.message||e).split(' ')[0].split(':')[0];return ERR[c]||('Não deu certo ('+c+'). Tente de novo.')};
+async function api(u,b){const r=await fetch(u+'?key='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||'ERRO');return j}
+const email=u=>{u=u.trim().toLowerCase();return u.includes('@')?u:u+'@'+CFG.dominio};
+function msg(id,t,ok){const m=$(id);m.textContent=t;m.className='msg '+(ok?'o':'e')}
+$('bModo').onclick=()=>{criar=!criar;$('boxS2').classList.toggle('hide',!criar);$('bEntrar').textContent=criar?'Criar senha e entrar':'Entrar';$('bModo').textContent=criar?'Já tenho senha. Entrar':'Primeiro acesso? Criar minha senha';$('s').autocomplete=criar?'new-password':'current-password';msg('m1','')};
+$('bEntrar').onclick=async()=>{
+ const u=$('u').value,s=$('s').value;if(!u.trim()||!s)return msg('m1','Preencha usuário e senha.');
+ if(criar){if(s!==$('s2').value)return msg('m1','As duas senhas não estão iguais.');if(s.length<6)return msg('m1',ERR.WEAK_PASSWORD)}
+ $('bEntrar').disabled=true;msg('m1','Aguarde...',true);
+ try{const j=await api(AUTH+(criar?'signUp':'signInWithPassword'),{email:email(u),password:s,returnSecureToken:true});tok=j.idToken;sessionStorage.setItem('t',tok);await abrir()}
+ catch(e){msg('m1',msgE(e))}finally{$('bEntrar').disabled=false}};
+$('s').onkeydown=e=>{if(e.key==='Enter'&&!criar)$('bEntrar').click()};
+async function abrir(){
+ D=null;try{const r=await fetch(DOC+'?key='+K,{cache:'no-store'});if(r.ok){const j=await r.json();const t=j.fields&&j.fields.dados&&j.fields.dados.stringValue;if(t)D=JSON.parse(t)}}catch(e){}
+ if(!D)D=JSON.parse(JSON.stringify(PADRAO));
+ $('entrar').classList.add('hide');$('painel').classList.remove('hide');$('barra').classList.remove('hide');preenche()}
+const opts=Object.entries(ICONES).map(([k,v])=>'<option value="'+k+'">'+v.nome+'</option>').join('');
+const at=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+function lista(){
+ $('lista').innerHTML=D.botoes.map((b,i)=>`<div class="box card" data-i="${i}"><div class="top"><b>Botão ${i+1}</b><div class="acoes"><button class="bt sm" data-a="up" ${i?'':'disabled'} aria-label="Subir">↑</button><button class="bt sm" data-a="dn" ${i<D.botoes.length-1?'':'disabled'} aria-label="Descer">↓</button><button class="bt sm" data-a="rm" style="color:#ff7d9c">Remover</button></div></div>
+ <label>Texto do botão</label><input data-k="titulo" value="${at(b.titulo)}">
+ <label>Texto pequeno (opcional)</label><input data-k="sub" value="${at(b.sub)}">
+ <label>Link</label><input data-k="link" value="${at(b.link)}" inputmode="url" autocapitalize="none" placeholder="https://...">
+ <label>Ícone</label><select data-k="icone">${opts}</select>
+ <div class="chk"><input type="checkbox" data-k="destaque" ${b.destaque?'checked':''}><span>Botão em destaque (colorido)</span></div></div>`).join('');
+ $('lista').querySelectorAll('.card').forEach(c=>{c.querySelector('select').value=D.botoes[+c.dataset.i].icone||'link'})}
+$('lista').addEventListener('input',e=>{const c=e.target.closest('.card'),k=e.target.dataset.k;if(!c||!k)return;D.botoes[+c.dataset.i][k]=e.target.type==='checkbox'?e.target.checked:e.target.value});
+$('lista').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.closest('.card').dataset.i,L=D.botoes;
+ if(b.dataset.a==='rm'){if(!confirm('Remover o botão "'+(L[i].titulo||'sem nome')+'"?'))return;L.splice(i,1)}
+ else{const j=b.dataset.a==='up'?i-1:i+1;[L[i],L[j]]=[L[j],L[i]]}lista()});
+$('bAdd').onclick=()=>{D.botoes.push({titulo:'',sub:'',link:'',icone:'link'});lista();const c=$('lista').lastElementChild;c.scrollIntoView({behavior:'smooth'});c.querySelector('input').focus()};
+function preenche(){const q=D.quadro||{},c=D.contato||{};$('qM').checked=q.mostrar!==false;$('qR').value=q.rotulo||'';$('qT').value=q.titulo||'';$('qI').value=(q.itens||[]).join('\n');$('qB').value=q.botao||'';$('qL').value=q.link||'';$('cT').value=c.titulo||'';$('cS').value=c.sub||'';$('cL').value=c.link||'';lista()}
+function coleta(){D.quadro={mostrar:$('qM').checked,rotulo:$('qR').value.trim(),titulo:$('qT').value.trim(),itens:$('qI').value.split('\n').map(x=>x.trim()).filter(x=>x),botao:$('qB').value.trim(),link:$('qL').value.trim()};D.contato={titulo:$('cT').value.trim(),sub:$('cS').value.trim(),link:$('cL').value.trim()};
+ D.botoes=D.botoes.map(b=>({...b,titulo:(b.titulo||'').trim(),sub:(b.sub||'').trim(),link:(b.link||'').trim()}))}
+$('bSalvar').onclick=async()=>{coleta();const falta=D.botoes.findIndex(b=>!b.titulo||!b.link);if(falta>=0)return msg('m2','O botão '+(falta+1)+' está sem texto ou sem link.');
+ $('bSalvar').disabled=true;msg('m2','Salvando...',true);
+ try{const r=await fetch(DOC+'?key='+K,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({fields:{dados:{stringValue:JSON.stringify(D)},atualizado:{timestampValue:new Date().toISOString()}}})});
+  if(r.status===401)throw new Error('TOKEN_EXPIRED');if(r.status===403)throw new Error('SEM_PERMISSAO');if(!r.ok)throw new Error('ERRO_'+r.status);msg('m2','Salvo! Já está no ar.',true)}
+ catch(e){msg('m2',e.message==='SEM_PERMISSAO'?'Esse usuário não pode editar esta página.':msgE(e))}finally{$('bSalvar').disabled=false}};
+$('bSenha').onclick=async()=>{const s=$('ns').value;if(s.length<6)return msg('m3',ERR.WEAK_PASSWORD);try{const j=await api(AUTH+'update',{idToken:tok,password:s,returnSecureToken:true});tok=j.idToken;sessionStorage.setItem('t',tok);$('ns').value='';msg('m3','Senha trocada.',true)}catch(e){msg('m3',msgE(e))}};
+$('bSair').onclick=()=>{tok=null;sessionStorage.removeItem('t');location.reload()};
+(async()=>{const t=sessionStorage.getItem('t');if(t){try{await api(AUTH+'lookup',{idToken:t});tok=t;await abrir()}catch(e){sessionStorage.removeItem('t')}}})();
+</script></body></html>
