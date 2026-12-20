@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora BEMAPA</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#16130e);--ink:light-dark(#1d1a15,#f6efe0);--mu:light-dark(#6b6252,#b8ad97);--gold:#d9a520;--card:light-dark(#fff,#221d16);--ln:light-dark(#eadfc6,#3a3226)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--gold);color:#fff;padding:22px 20px 26px}
+header .w,main{max-width:560px;margin:0 auto}
+.b{font-weight:800;letter-spacing:.18em;font-size:14px;display:flex;gap:8px;align-items:center}
+h1{font:400 40px/1.05 'Instrument Serif',serif;margin:10px 0 0}
+label{display:block;font-weight:600;margin:18px 0 6px}
+.in{display:flex;gap:8px;align-items:center;background:#fff;border-radius:18px;padding:6px 6px 6px 18px}
+.in input{-moz-appearance:textfield;flex:1;border:0;font:400 52px/1 'Instrument Serif',serif;color:#1d1a15;width:100%;background:transparent;outline:none}
+.in span{color:#8a6a10;font-weight:600}.in input::-webkit-outer-spin-button,.in input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.in button{width:48px;height:48px;border:0;border-radius:14px;background:#f6efe0;color:#8a6a10;font-size:26px;font-weight:700;cursor:pointer}
+.in button:focus-visible,input:focus-visible{outline:3px solid #1d1a15}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600}.chk input{width:22px;height:22px;accent-color:#1d1a15}
+</style>
+<header><div class="w"><div class="b"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 22s7-7.5 7-12.5A7 7 0 005 9.5C5 14.5 12 22 12 22z" fill="#fff"/></svg>BEMAPA</div>
+<h1>Calculadora da escola</h1>
+<label for="al">Número de alunos</label>
+<div class="in"><button id="mn" aria-label="Menos 1">−</button><input id="al" type="number" inputmode="numeric" min="1" value="142"><span>alunos</span><button id="mx" aria-label="Mais 1">+</button></div>
+<div class="chk"><input type="checkbox" id="pr"><label for="pr" style="margin:0">É a primeira escola (implantação de R$ 500)</label></div>
+</div></header>
+<style>
+main{padding:20px}
+.big{background:var(--card);border:2px solid var(--ln);border-radius:22px;padding:20px}
+.big .l{color:var(--mu);font-weight:600}
+.big .v{font:400 56px/1 'Instrument Serif',serif;margin:6px 0 4px}
+.big .s{color:var(--mu)}
+.pa{margin-top:14px;padding-top:14px;border-top:2px solid var(--ln);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.pa b{font:400 40px/1 'Instrument Serif',serif;color:#b8860b}.pa span{color:var(--mu);font-weight:600}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.g div{background:var(--card);border:2px solid var(--ln);border-radius:18px;padding:14px 16px}
+.g b{display:block;font:400 26px/1.1 'Instrument Serif',serif}
+.g span{color:var(--mu);font-size:14px;font-weight:600}
+.conta{margin-top:14px;background:#1d1a15;color:#f6efe0;border-radius:18px;padding:16px 18px;font-size:15px}
+.conta b{color:#e2b02a}
+.pl{display:flex;gap:6px;margin-top:14px}
+.pl div{flex:1;text-align:center;border-radius:12px;padding:8px 4px;font-size:13px;font-weight:600;border:2px solid var(--ln);color:var(--mu)}
+.pl div.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.nt{color:var(--mu);font-size:13px;margin-top:14px}
+</style>
+<main>
+<div class="big"><div class="l">Mensalidade</div><div class="v" id="ms"></div><div class="s" id="dia"></div><div class="pa"><b id="pa"></b><span>por aluno, por mês</span></div></div>
+<div class="g">
+<div><b id="gr"></b><span>grupos de 5 cadastros</span></div>
+<div><b id="im"></b><span>implantação, uma vez</span></div>
+<div><b id="an"></b><span>por ano</span></div>
+<div><b id="ct"></b><span>contrato de 3 anos</span></div>
+</div>
+<div class="pl" id="pl"></div>
+<div class="conta" id="cc"></div>
+<p class="nt">Cada cadastro é 1 aluno e até 3 responsáveis. Grupo incompleto conta como grupo inteiro. O plano muda só na revisão do ano letivo.</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),R=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const P=[{n:'Bairro',ate:100,p:39.90,min:297},{n:'Escola',ate:300,p:54.90,min:0},{n:'Colégio',ate:1e9,p:54.90,min:0}];
+function calc(){
+ const a=Math.max(0,Math.floor(+$('al').value||0));
+ const pl=P.find(x=>a<=x.ate),g=Math.ceil(a/5),bruto=g*pl.p,m=Math.max(bruto,pl.min);
+ const imp=$('pr').checked?500:pl.n==='Bairro'?500:a<=150?900:a<=300?1200:1500;
+ $('ms').textContent=a?R(m):'R$ 0,00';$('dia').textContent=a?'por mês · '+R(m/30)+' por dia':'Digite o número de alunos';
+ $('pa').textContent=a?R(m/a):'R$ 0,00';
+ $('gr').textContent=g;$('im').textContent=R(imp);$('an').textContent=R(m*12);$('ct').textContent=R(m*36);
+ $('pl').innerHTML=P.map(x=>'<div class="'+(x===pl?'on':'')+'">Plano '+x.n+'<br>'+(x.n==='Bairro'?'até 100':x.n==='Escola'?'101 a 300':'mais de 300')+'</div>').join('');
+ const r=a%5;
+ let t='<b>A conta:</b> '+a+' alunos ÷ 5 = '+(a/5).toLocaleString('pt-BR',{maximumFractionDigits:1})+(r?' → arredonda para <b>'+g+' grupos</b> (o último grupo tem '+r+' aluno'+(r>1?'s':'')+')':' = <b>'+g+' grupos</b>')+'<br>'+g+' × '+R(pl.p)+' = '+R(bruto);
+ if(pl.min&&bruto<pl.min)t+='<br>Ficou abaixo do mínimo do Plano Bairro, então cobra <b>'+R(pl.min)+'</b>';
+ t+='<br>'+R(m)+' ÷ '+a+' alunos = <b>'+R(a?m/a:0)+' por aluno</b>';
+ if(pl.n==='Bairro')t+='<br>Implantação do Plano Bairro: R$ 500 em 2 vezes';
+ $('cc').innerHTML=t;
+}
+$('al').addEventListener('input',calc);$('pr').addEventListener('change',calc);
+$('mn').onclick=()=>{$('al').value=Math.max(1,(+$('al').value||1)-1);calc()};
+$('mx').onclick=()=>{$('al').value=(+$('al').value||0)+1;calc()};
+calc();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
